@@ -4,6 +4,9 @@ EXIF/GPS extraction, OCR, vision description (OpenRouter), embeddings
 (Gemini), relevance scoring. Emits artifact.processed event.
 """
 import logging
+import os
+import shutil
+from pathlib import Path
 from typing import Optional
 from PIL import Image
 import piexif
@@ -80,6 +83,17 @@ def _ocr_text(content: bytes, mime_type: str) -> str:
                 import io
                 import pytesseract
                 from PIL import ImageEnhance
+
+                if os.name == "nt" and not shutil.which("tesseract"):
+                    for candidate in (
+                        Path(r"C:\Program Files\Tesseract-OCR\tesseract.exe"),
+                        Path(r"C:\Program Files (x86)\Tesseract-OCR\tesseract.exe"),
+                        Path(os.environ.get("LOCALAPPDATA", "")) / "Programs" / "Tesseract-OCR" / "tesseract.exe",
+                    ):
+                        if candidate.is_file():
+                            pytesseract.pytesseract.tesseract_cmd = str(candidate)
+                            break
+
                 img = Image.open(io.BytesIO(content))
                 # Enhance for dark-mode screenshot OCR
                 img = img.convert('L') # Grayscale
@@ -87,7 +101,7 @@ def _ocr_text(content: bytes, mime_type: str) -> str:
                 enhancer = ImageEnhance.Contrast(img)
                 img = enhancer.enhance(2.0)
                 return pytesseract.image_to_string(img)[:5000]
-            except ImportError:
+            except (ImportError, OSError):
                 pass
     except Exception as e:
         log.warning(f"ocr failed: {e}")

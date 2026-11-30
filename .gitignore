@@ -4,6 +4,7 @@ __pycache__/
 *$py.class
 *.pyc
 .venv/
+.venv-win/
 venv/
 env/
 dist/
