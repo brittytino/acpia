@@ -4,8 +4,11 @@ Three services: Postgres (Neon), OpenRouter/Gemini (AI), this app.
 """
 from pydantic_settings import BaseSettings
 from functools import lru_cache
+from pathlib import Path
 from typing import List
 import os
+
+_BACKEND_ENV = str(Path(__file__).resolve().parent.parent / ".env")
 
 
 class Settings(BaseSettings):
@@ -84,11 +87,15 @@ class Settings(BaseSettings):
         "http://localhost:48804",
         "http://127.0.0.1:48803",
         "http://127.0.0.1:48804",
+        "http://localhost:47803",
+        "http://localhost:47804",
+        "http://127.0.0.1:47803",
+        "http://127.0.0.1:47804",
     ]
 
     # ── VERITAS frontends (QR pairing / dispute links) ────
-    SEAL_URL: str = "http://192.168.11.209:48803"
-    CONSOLE_URL: str = "http://192.168.11.209:48804"
+    SEAL_URL: str = "http://localhost:48803"
+    CONSOLE_URL: str = "http://localhost:48804"
 
     # ── SMTP Email (Gmail App Password) ───────────────────
     # Set real values in backend/.env (gitignored). Never hardcode
@@ -101,7 +108,7 @@ class Settings(BaseSettings):
     SMTP_ENABLED: bool = False
 
     class Config:
-        env_file = ".env"
+        env_file = (".env", _BACKEND_ENV)
         env_file_encoding = "utf-8"
         extra = "ignore"
 
