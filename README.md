@@ -14,6 +14,8 @@ ACPIA consists of three main microservices:
 2. **ACPIA Police Console**: A high-density, forensic intelligence Next.js dashboard used by law enforcement to analyze AI-flagged leads, temporal events, and entity correlations.
 3. **Backend Intelligence Pipeline**: A Python FastAPI backend running a hash-linked chain-of-custody ledger, local RAG/Embeddings via PostgreSQL `pgvector`, and Contradiction/Dispute engines.
 
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the system map and the key design decisions, each linked to the code that implements it.
+
 ## 🚀 Quick Start (Docker / Production)
 
 The fastest and most reliable way to run ACPIA on an Ubuntu VPS or Azure Linux VM is using Docker Compose.
