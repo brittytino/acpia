@@ -59,6 +59,21 @@ To enable this, add the following **Repository Secrets** in your GitHub settings
 * **Database:** PostgreSQL with `pgvector` extension
 * **Forensic Security:** Ed25519 Signatures, SHA-256 Hashing, Append-only Ledger
 
+## 🧪 Tests
+
+```bash
+cd backend
+pip install pytest pytest-asyncio fastapi "sqlalchemy[asyncio]" asyncpg pgvector pyjwt bcrypt pydantic-settings
+python -m pytest        # 47 hermetic tests, no database or network
+```
+
+The suite focuses on what the product promises:
+
+- **Custody ledger:** the hash chain is written and verified by the real code against an in-memory session, then tampered with (edited field, swapped actor, deleted entry, reordered entries, removed first entry). Each is detected, and deliberately breaking the verifier makes the tests fail. One documented limit is also pinned: truncating the *tail* of a chain cannot be detected from the chain alone.
+- **Auth:** password hashing, token expiry, forged and tampered tokens, role checks.
+- **Production guard:** the app refuses to start in production with default secrets, localhost URLs or missing keys.
+- **Tamil / Tanglish / English** language detection and spelling normalisation, the rate limiter, and PDF-safe text.
+
 ## 📖 Contributing
 
 We welcome contributions! Please refer to the [CONTRIBUTING.md](CONTRIBUTING.md) file for branching strategies, code formatting guidelines, and pull request workflows.
