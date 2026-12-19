@@ -14,6 +14,8 @@ ACPIA consists of three main microservices:
 2. **ACPIA Police Console**: A high-density, forensic intelligence Next.js dashboard used by law enforcement to analyze AI-flagged leads, temporal events, and entity correlations.
 3. **Backend Intelligence Pipeline**: A Python FastAPI backend running a hash-linked chain-of-custody ledger, local RAG/Embeddings via PostgreSQL `pgvector`, and Contradiction/Dispute engines.
 
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the system map and the key design decisions, each linked to the code that implements it.
+
 ## 🚀 Quick Start (Docker / Production)
 
 The fastest and most reliable way to run ACPIA on an Ubuntu VPS or Azure Linux VM is using Docker Compose.
@@ -58,6 +60,21 @@ To enable this, add the following **Repository Secrets** in your GitHub settings
 * **Frontend:** Next.js 14, React 18, Tailwind CSS
 * **Database:** PostgreSQL with `pgvector` extension
 * **Forensic Security:** Ed25519 Signatures, SHA-256 Hashing, Append-only Ledger
+
+## 🧪 Tests
+
+```bash
+cd backend
+pip install pytest pytest-asyncio fastapi "sqlalchemy[asyncio]" asyncpg pgvector pyjwt bcrypt pydantic-settings
+python -m pytest        # 47 hermetic tests, no database or network
+```
+
+The suite focuses on what the product promises:
+
+- **Custody ledger:** the hash chain is written and verified by the real code against an in-memory session, then tampered with (edited field, swapped actor, deleted entry, reordered entries, removed first entry). Each is detected, and deliberately breaking the verifier makes the tests fail. One documented limit is also pinned: truncating the *tail* of a chain cannot be detected from the chain alone.
+- **Auth:** password hashing, token expiry, forged and tampered tokens, role checks.
+- **Production guard:** the app refuses to start in production with default secrets, localhost URLs or missing keys.
+- **Tamil / Tanglish / English** language detection and spelling normalisation, the rate limiter, and PDF-safe text.
 
 ## 📖 Contributing
 
