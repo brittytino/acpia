@@ -38,7 +38,7 @@ export default function HomePage() {
           {/* Left: Text Content */}
           <div className="hero-text-col">
             <span className="badge badge-gold" style={{ marginBottom: "14px", display: "inline-flex" }}>
-              🏛️ Official Digital Evidence Preservation — Government of India
+              🛡️ Digital Evidence Preservation — Independent prototype
             </span>
             <h1 className="hero-heading">
               Something happened online.<br />
@@ -262,8 +262,8 @@ export default function HomePage() {
         <div className="container">
           <div className="section-header-center">
             <span className="badge badge-neutral" style={{ marginBottom: "10px" }}>Official Resources</span>
-            <h2 style={{ marginBottom: "8px" }}>Government of India Partner Portals</h2>
-            <p style={{ maxWidth: "600px", margin: "0 auto" }}>These are verified, official government platforms for reporting cybercrime, child safety, and digital harassment.</p>
+            <h2 style={{ marginBottom: "8px" }}>Government of India Reporting Portals</h2>
+            <p style={{ maxWidth: "600px", margin: "0 auto" }}>These are official government platforms for reporting cybercrime, child safety, and digital harassment. SEAL is an independent prototype and is not affiliated with, endorsed by, or operated by the Government of India; use these portals for real emergencies.</p>
           </div>
 
           <div className="gov-portals-grid">
