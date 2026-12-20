@@ -6,6 +6,11 @@ Built on the core principle that **"AI never becomes the evidence; AI produces i
 
 ---
 
+<p align="center">
+  <img src="docs/images/seal-home.png" alt="SEAL citizen portal" width="860" />
+  <br /><sub>SEAL citizen portal: the file is hashed in the browser and never leaves the device</sub>
+</p>
+
 ## 🏗 System Architecture
 
 ACPIA consists of three main microservices:
