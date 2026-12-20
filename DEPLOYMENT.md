@@ -20,9 +20,9 @@ no SSH, no server to manage.**
 
 Final URLs (adjust if you picked different subdomains):
 
-- `https://seal.acpia.tinobritty.me` — the sealing app
-- `https://console.acpia.tinobritty.me` — the police console
-- `https://api.acpia.tinobritty.me` — the backend API
+- `https://seal.acpia.tinobritty.in` — the sealing app
+- `https://console.acpia.tinobritty.in` — the police console
+- `https://api.acpia.tinobritty.in` — the backend API
 
 ## 0. Create free accounts
 
@@ -122,7 +122,7 @@ instead. Reference only, not real values:
 
 Everything else (`CORS_ORIGINS`, `SEAL_URL`, `CONSOLE_URL`, `DB_SSL_REQUIRE`,
 etc.) is already set as a plain value in `render.yaml` — edit that file and
-push if your subdomains differ from `*.acpia.tinobritty.me`.
+push if your subdomains differ from `*.acpia.tinobritty.in`.
 
 **No Blueprint support on your Render plan?** Create the Web Service
 manually: New → Web Service → pick the repo → Environment: **Docker** →
@@ -136,7 +136,7 @@ push to `main` redeploys it automatically too** — that's Render's default
 behavior for a GitHub-connected service, no extra config.
 
 **Custom domain:** Render service → Settings → Custom Domains → add
-`api.acpia.tinobritty.me`. Render shows you the exact CNAME target
+`api.acpia.tinobritty.in`. Render shows you the exact CNAME target
 (typically `<service-name>.onrender.com`) — add that at your DNS host (§7).
 
 ## 6. Vercel — seal and police-console (two projects, one repo)
@@ -149,9 +149,9 @@ Repeat this twice, once per app:
    needed.
 3. Project → Settings → Environment Variables (apply to Production +
    Preview):
-   - **seal project**: `NEXT_PUBLIC_API_URL` = `https://api.acpia.tinobritty.me`
-   - **police-console project**: `NEXT_PUBLIC_API_URL` = `https://api.acpia.tinobritty.me`,
-     `NEXT_PUBLIC_WS_URL` = `wss://api.acpia.tinobritty.me`
+   - **seal project**: `NEXT_PUBLIC_API_URL` = `https://api.acpia.tinobritty.in`
+   - **police-console project**: `NEXT_PUBLIC_API_URL` = `https://api.acpia.tinobritty.in`,
+     `NEXT_PUBLIC_WS_URL` = `wss://api.acpia.tinobritty.in`
    - These are inlined into the client bundle at Vercel's build time — set
      them before the first deploy (or trigger a redeploy after adding
      them, since editing env vars alone doesn't rebuild an already-built
@@ -159,11 +159,11 @@ Repeat this twice, once per app:
 4. Deploy. Vercel redeploys automatically on every push to `main` from
    here on — its default GitHub integration behavior, nothing to configure.
 5. **Custom domain:** Project → Settings → Domains → add
-   `seal.acpia.tinobritty.me` (or `console.acpia.tinobritty.me` for the
+   `seal.acpia.tinobritty.in` (or `console.acpia.tinobritty.in` for the
    second project). Vercel shows the CNAME target (`cname.vercel-dns.com`)
    — add that at your DNS host (§7).
 
-## 7. DNS — add these records at your host for `tinobritty.me`
+## 7. DNS — add these records at your host for `tinobritty.in`
 
 | Host (subdomain) | Type | Value |
 |---|---|---|
@@ -176,15 +176,15 @@ propagation is usually minutes, occasionally up to ~an hour.
 
 ## 8. Verify
 
-- `curl https://api.acpia.tinobritty.me/health` → `{"status":"ok",...}`.
+- `curl https://api.acpia.tinobritty.in/health` → `{"status":"ok",...}`.
   **First request after any period of inactivity takes 30–60 seconds** —
   Render's free tier sleeps a service after ~15 minutes idle and wakes it
   on the next request. This is expected, not a bug; it only affects the
   first request after a gap.
-- Open `https://seal.acpia.tinobritty.me`, complete a seal flow, confirm
+- Open `https://seal.acpia.tinobritty.in`, complete a seal flow, confirm
   the browser network tab never sends the file body — only hash + size —
   to the backend.
-- Open `https://console.acpia.tinobritty.me`, log in (see § demo accounts
+- Open `https://console.acpia.tinobritty.in`, log in (see § demo accounts
   below), open a case, upload a real evidence file, and watch
   `artifact.processed` arrive over the WebSocket with a real AI-generated
   description — confirms OpenRouter is wired up end to end.

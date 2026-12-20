@@ -57,11 +57,11 @@ services:
 
       # Explicit origin allowlist — the two Vercel-hosted frontends.
       - key: CORS_ORIGINS
-        value: '["https://seal.acpia.tinobritty.me","https://console.acpia.tinobritty.me"]'
+        value: '["https://seal.acpia.tinobritty.in","https://console.acpia.tinobritty.in"]'
       - key: SEAL_URL
-        value: https://seal.acpia.tinobritty.me
+        value: https://seal.acpia.tinobritty.in
       - key: CONSOLE_URL
-        value: https://console.acpia.tinobritty.me
+        value: https://console.acpia.tinobritty.in
 
       # Never true against a database holding real cases.
       - key: SEED_DEMO_USERS
